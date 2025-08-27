@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Ashley Nelima</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        nav a:hover::before {
+            left: 100%;
+        }
+
+        nav a:hover {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            padding: 100px 5% 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .about-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .skills-section {
+            margin-bottom: 4rem;
+        }
+
+        .skills-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #fff;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .skill-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .html-icon { background: linear-gradient(45deg, #ff6b6b, #ff8e8e); }
+        .css-icon { background: linear-gradient(45deg, #4ecdc4, #7fdbda); }
+        .js-icon { background: linear-gradient(45deg, #ffd93d, #ffed4a); }
+        .react-icon { background: linear-gradient(45deg, #61dafb, #87e8f7); }
+        .python-icon { background: linear-gradient(45deg, #3776ab, #5a9bd4); }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-radius: 5px;
+            transition: width 2s ease;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            text-align: right;
+        }
+
+        .bio-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+        }
+
+        .bio-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #fff;
+        }
+
+        .bio-section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .achievements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .achievement {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .achievement:hover {
+            transform: scale(1.05);
+        }
+
+        .achievement-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4ecdc4;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-text {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 80px 3% 30px;
+            }
+
+            .about-header h1 {
+                font-size: 2rem;
+            }
+
+            .skills-section h2,
+            .bio-section h2 {
+                font-size: 2rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="homepageash.html">Home</a></li>
+            <li><a href="aboutmeash.html">About Me</a></li>
+            <li><a href="codingprogressash.html">Coding Progress</a></li>
+            <li><a href="contactmeash.html">Contact Me</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="about-header">
+            <h1>About Me</h1>
+            <p>I'm a passionate full-stack developer with a love for creating elegant solutions to complex problems. My journey in web development has been driven by curiosity and a desire to build meaningful digital experiences.</p>
+        </div>
+
+        <div class="skills-section">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <div class="skill-icon html-icon">H</div>
+                        HTML
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="100"></div>
+                    </div>
+                    <div class="progress-text">100% - Expert Level</div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <div class="skill-icon css-icon">C</div>
+                        CSS
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="100"></div>
+                    </div>
+                    <div class="progress-text">100% - Expert Level</div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <div class="skill-icon js-icon">JS</div>
+                        JavaScript
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="100"></div>
+                    </div>
+                    <div class="progress-text">100% - Expert Level</div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <div class="skill-icon react-icon">R</div>
+                        React
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="50"></div>
+                    </div>
+                    <div class="progress-text">50% - Advanced Level</div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name">
+                        <div class="skill-icon python-icon">P</div>
+                        Python
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="75"></div>
+                    </div>
+                    <div class="progress-text">75% - Advanced Level</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bio-section">
+            <h2>My Journey</h2>
+            <p>I began my coding journey with a simple "Hello World" program and quickly fell in love with the endless possibilities of web development. Over the years, I've honed my skills in frontend and backend technologies, always staying curious about emerging trends and best practices.</p>
+            <p>When I'm not coding, you can find me exploring new technologies, contributing to open-source projects, or mentoring aspiring developers. I believe in the power of technology to solve real-world problems and create positive impact.</p>
+            <p>My goal is to continue growing as a developer while building innovative solutions that make a difference in people's lives.</p>
+
+            <div class="achievements">
+                <div class="achievement">
+                    <div class="achievement-number">10+</div>
+                    <div class="achievement-text">Projects Completed</div>
+                </div>
+                <div class="achievement">
+                    <div class="achievement-number">3+</div>
+                    <div class="achievement-text">Years Experience</div>
+                </div>
+                <div class="achievement">
+                    <div class="achievement-number">10+</div>
+                    <div class="achievement-text">Technologies Mastered</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animate progress bars on scroll
+        function animateProgressBars() {
+            const progressBars = document.querySelectorAll('.progress-fill');
+            
+            progressBars.forEach(bar => {
+                const rect = bar.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+                
+                if (isVisible && !bar.classList.contains('animated')) {
+                    const width = bar.getAttribute('data-width');
+                    bar.style.width = width + '%';
+                    bar.classList.add('animated');
+                }
+            });
+        }
+
+        // Animate achievement numbers
+        function animateNumbers() {
+            const numbers = document.querySelectorAll('.achievement-number');
+            
+            numbers.forEach(number => {
+                const rect = number.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+                
+                if (isVisible && !number.classList.contains('animated')) {
+                    const target = parseInt(number.textContent);
+                    let current = 0;
+                    const increment = target / 50;
+                    
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        number.textContent = Math.floor(current) + (number.textContent.includes('+') ? '+' : '');
+                    }, 30);
+                    
+                    number.classList.add('animated');
+                }
+            });
+        }
+
+        // Add scroll event listeners
+        window.addEventListener('scroll', () => {
+            animateProgressBars();
+            animateNumbers();
+        });
+
+        // Initial check
+        animateProgressBars();
+        animateNumbers();
+
+        // Add hover effects to skill cards
+        document.querySelectorAll('.skill-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
